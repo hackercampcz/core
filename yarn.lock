@@ -1668,10 +1668,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workers-types@npm:5.20261028.1":
-  version: 5.20261028.1
-  resolution: "@cloudflare/workers-types@npm:5.20261028.1"
-  checksum: 10/75a8ee676544e4183c3d0a88c310b07d7e6c903095ce88614423be1592538f20736ce4c5be6906b96164b99f1b5fa22d2ad1d65b52a8070e6a6b8cd5cafd7b2b
+"@cloudflare/workers-types@npm:5.20261203.1":
+  version: 5.20261203.1
+  resolution: "@cloudflare/workers-types@npm:5.20261203.1"
+  checksum: 10/d2a83cc1a7ac3983facae39561697ca2dfcd78f07174a1fbca0fc092e72662bb49eed2a82b8ca2e093c5495e736746c4be8cb07fdb8d2299ee2e6839ec68b022
   languageName: node
   linkType: hard
 
@@ -2792,7 +2792,7 @@ __metadata:
     "@aws-sdk/client-dynamodb": "npm:3.1158.0"
     "@aws-sdk/client-sqs": "npm:3.1158.0"
     "@aws-sdk/util-dynamodb": "npm:3.996.9"
-    "@cloudflare/workers-types": "npm:5.20261028.1"
+    "@cloudflare/workers-types": "npm:5.20261203.1"
     "@fast-csv/format": "npm:5.0.8"
     "@hackercamp/lib": "workspace:*"
     "@hckr_/cloudflare-pages-plugin-rollbar": "npm:1.1.4"
@@ -2823,7 +2823,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hackercamp/donut@workspace:donut.hackercamp.cz"
   dependencies:
-    "@cloudflare/workers-types": "npm:5.20261028.1"
+    "@cloudflare/workers-types": "npm:5.20261203.1"
     "@gryphoon/texy": "npm:1.0.0"
     "@hackercamp/lib": "workspace:*"
     "@material/mwc-drawer": "npm:0.27.0"
