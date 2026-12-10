@@ -12,157 +12,157 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@algolia/abtesting@npm:1.26.0":
-  version: 1.26.0
-  resolution: "@algolia/abtesting@npm:1.26.0"
+"@algolia/abtesting@npm:1.32.0":
+  version: 1.32.0
+  resolution: "@algolia/abtesting@npm:1.32.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/efc5d381db4f11967ee35f1eeadcb5fa0eb8c25f12fb9f7d984ae93a1c75a3637a6ebcb63ef31da91f5700ba677d4af62ac38678cd8b5887cf81ea08f75f69fa
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/7248e0ac450ab4a9fa2dde3a4eff69c33e7b2b0da62a4cad63e22da81a145c8729f24060dff70a87ddecf3702ea2ddddc00b779256146b019b1727d826968158
   languageName: node
   linkType: hard
 
-"@algolia/client-abtesting@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-abtesting@npm:5.60.0"
+"@algolia/client-abtesting@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-abtesting@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/052a138cbed848186e2f41036d52fbdc37b19b5074978a2ab496b1fb6b263d86a482b971fd297eaebf6049da7dae91c319cb0ab67932cb40a64939c05f8e8c43
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/ee4de81707616a345fd10e410f8cfa644e42ea0a727cc0010d5d77c62b0bb5c6963ced47e597725dd12f39596c5e63c8b5f78b22fe57daa9ea798c706435069c
   languageName: node
   linkType: hard
 
-"@algolia/client-analytics@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-analytics@npm:5.60.0"
+"@algolia/client-analytics@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-analytics@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/fed342fb97ca15559490f3f07f04fd92e4a260586433f603611624b4aa94f7cfe39bb8934fea35e8284ed79bcf630ac028e3b19fc4a6fd6711f0b162c0883f69
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/bdb0f219d37b47f44eed08f1039fc244b4ecf25f9c363ab9ff3eaa67a99c66acd13276876ff0951cbbe437ee753b59404510ce03304f079973178e90113c4328
   languageName: node
   linkType: hard
 
-"@algolia/client-common@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-common@npm:5.60.0"
-  checksum: 10/67cf499dc41cb410b24b44d1f5d4d1bf82da42879c2bf312e43022f1709872077cf3fab6b0960b39e566b75448065fec0bddd3a36e930cabcbe0dc9aeaf811d1
+"@algolia/client-common@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-common@npm:5.66.0"
+  checksum: 10/2c7bca4df284bcd70ef7775c41dc1ce73abf60e5a19beb6e3a32394943844e6315c0f4d4f917260fb2ae337bc56e0364f16428a133350ca34002cff1395d970e
   languageName: node
   linkType: hard
 
-"@algolia/client-insights@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-insights@npm:5.60.0"
+"@algolia/client-insights@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-insights@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/4c07165313e4c2157738dfc8929592f4fefb696773f073d3470a4f882deb71418b992b5aea8f8bdbf12f3439641cfb837573e8683a7c8d01e5e597028c5cd95c
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/6282f7ccb75c05aa3db6565985d63d68371cbbbb1dafd5b2da2ea331ee35659cb74931793bb52666120d89c54515bcf1e75513cd8540d1eb6980eafb1a39d21f
   languageName: node
   linkType: hard
 
-"@algolia/client-personalization@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-personalization@npm:5.60.0"
+"@algolia/client-personalization@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-personalization@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/ae541e69c7bb99aa8cdceed0dce5514bacc5211d79e058567c65c69c4e2147ad040177b8b9dc30a419d04071904f0ea5e6ab8bd080d603b7589af6a3cc033b50
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/ec99970ff252e48a8389449ac3a68cffbe95aeeb711889836dc0b6789d670ff8b05c11ceaaa0837945e778db36213607aef3358e716b19f8db03d8f9632d4596
   languageName: node
   linkType: hard
 
-"@algolia/client-query-suggestions@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-query-suggestions@npm:5.60.0"
+"@algolia/client-query-suggestions@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-query-suggestions@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/483fcd9a1496fb6c811b3619c63b804212e1dce5d3c45c3f4b84918e1c480be33a1cf16b4eaab4a1a1380e1ceb5d1aa66410ea79ca108eaa91c309dac5f13c2b
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/d45d1da8dd7b4771ec966103f6b1d57a316678616372fe537cd18cbd39f8aed2f22912e1b466f916d2f0a54646e2fb3baa67cf095321d300ca68729e738cb7c3
   languageName: node
   linkType: hard
 
-"@algolia/client-search@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/client-search@npm:5.60.0"
+"@algolia/client-search@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/client-search@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/2bf39dfad9477a0ac95c7d0ec2553d8e565f8889b3c631d00b24f2a86adee797b3f41d7723764984b058ef2ea3450ba0d353015c84fe9f2443cde628f2d7d4cd
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/264d4e259a16324b735a438194be741e795d26e1e31fd8e47d366565c2b5dcef74004e7f609d398176b2305015866db40133467edea071e41ff193883ecd878a
   languageName: node
   linkType: hard
 
-"@algolia/ingestion@npm:1.60.0":
-  version: 1.60.0
-  resolution: "@algolia/ingestion@npm:1.60.0"
+"@algolia/ingestion@npm:1.66.0":
+  version: 1.66.0
+  resolution: "@algolia/ingestion@npm:1.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/ba04bfa7dc99b0643095e58febfd8c6c182a17347b3b165d767729de37780e5def3308d7df2a8c34823ebcac93c69ee9b95d77708b6072ae6a8341cfac6411f0
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/2b69641d0353dd87fba223aca85ec9b3631d45d6b605c80297ca314e8069cb418290abaf38ddc68d8df55710379aad249158af0ba9362eb1d69688b70c6ad667
   languageName: node
   linkType: hard
 
-"@algolia/monitoring@npm:1.60.0":
-  version: 1.60.0
-  resolution: "@algolia/monitoring@npm:1.60.0"
+"@algolia/monitoring@npm:1.66.0":
+  version: 1.66.0
+  resolution: "@algolia/monitoring@npm:1.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/88f715554421f994ac549b60a5da55f52be89d496c21308ad95248f9378855bde287def3168927beb117296777d0f2e0b9894f3a7f6d11c499801310f6555390
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/4762a8897926e2f50887f1501b2efae45926f515484a43b4fcb60e5bcea3501acc52435f88f3d06af6f4bde86f074c821ea5e7f4dc5e56e8b5b62d1881712c02
   languageName: node
   linkType: hard
 
-"@algolia/recommend@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/recommend@npm:5.60.0"
+"@algolia/recommend@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/recommend@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/666dee937b7dfff4bb69f297e0140b8a225cab08bb6cdae7562ea6773a3ebeb6aa822dee9eb560af0fbc006dbdb084a6286263ec07582d553e586f726aa04c5e
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/8dfda0d4970586e29fbb931c00f003f32242bd22f8d21520f44c22697933ce98a8cba985d7931812d583710e3acfe583d8a7e260577b27cbe311b807f2f80470
   languageName: node
   linkType: hard
 
-"@algolia/requester-browser-xhr@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/requester-browser-xhr@npm:5.60.0"
+"@algolia/requester-browser-xhr@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/requester-browser-xhr@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-  checksum: 10/8b1948c1191256f95f5521b4a9968b85661b5102b5425075c00aaae803a9c92676a7cb15bbd3f3021ab8ced821c7606b45d6a901940547cdfd7d7add05af610f
+    "@algolia/client-common": "npm:5.66.0"
+  checksum: 10/a57ca8b69fe02aced972e58c1a20631ae733266fafe694359408b10fe27ed3f17b274cfdf82730eb575fd841fcd0b13d4e0dfd15c0e3906cc6c917f44a55d680
   languageName: node
   linkType: hard
 
-"@algolia/requester-fetch@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/requester-fetch@npm:5.60.0"
+"@algolia/requester-fetch@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/requester-fetch@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-  checksum: 10/da7823919f0c7039a23dab46debc0f5a67b52a4a99618c08f46a5f9d5be690947aecbfa28643c2aa3c5c58059ee7c9ddf4f4e15cc6f30415d8aeea4d37d75810
+    "@algolia/client-common": "npm:5.66.0"
+  checksum: 10/bb42ba219fa6079b5efbd3fde5693f5c7b4ea35ead7661c6877f491895ae6fa7ca2fa10724daba652b01874ad844d65939abd65fde5222a2b6c69f90789a4963
   languageName: node
   linkType: hard
 
-"@algolia/requester-node-http@npm:5.60.0":
-  version: 5.60.0
-  resolution: "@algolia/requester-node-http@npm:5.60.0"
+"@algolia/requester-node-http@npm:5.66.0":
+  version: 5.66.0
+  resolution: "@algolia/requester-node-http@npm:5.66.0"
   dependencies:
-    "@algolia/client-common": "npm:5.60.0"
-  checksum: 10/46e04f7e1ead810a17876ce42ae5ae4b7d0e4a81b3405a1d4bc8e86a61502906c2c858f7e27b696e09f832bb3eca74d76787dfa4996af139a2d1e61279e4211b
+    "@algolia/client-common": "npm:5.66.0"
+  checksum: 10/f33ce47a4f7eefda37be59b3a655c264965d8f497e46dacadb08fd101de2ef7602fc03448e36c37b32d33164c3e2b123fffe3de31ea30ae83f406fda5adb9f8d
   languageName: node
   linkType: hard
 
@@ -2788,7 +2788,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hackercamp/api@workspace:api.hackercamp.cz"
   dependencies:
-    "@algolia/requester-fetch": "npm:5.60.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
     "@aws-sdk/client-dynamodb": "npm:3.1158.0"
     "@aws-sdk/client-sqs": "npm:3.1158.0"
     "@aws-sdk/util-dynamodb": "npm:3.996.9"
@@ -2799,7 +2799,7 @@ __metadata:
     "@std/csv": "jsr:1.0.6"
     "@thi.ng/transducers": "npm:9.7.0"
     "@types/node": "npm:26.6.5"
-    algoliasearch: "npm:5.60.0"
+    algoliasearch: "npm:5.66.0"
     fast-xml-parser: "npm:5.11.2"
     immutable: "npm:5.1.9"
     jsonwebtoken: "npm:9.0.3"
@@ -2887,7 +2887,7 @@ __metadata:
     "@aws-sdk/lib-dynamodb": "npm:3.1158.0"
     "@std/cli": "jsr:1.0.25"
     "@thi.ng/transducers": "npm:9.7.0"
-    algoliasearch: "npm:5.60.0"
+    algoliasearch: "npm:5.66.0"
   languageName: unknown
   linkType: soft
 
@@ -5903,25 +5903,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"algoliasearch@npm:5.60.0":
-  version: 5.60.0
-  resolution: "algoliasearch@npm:5.60.0"
+"algoliasearch@npm:5.66.0":
+  version: 5.66.0
+  resolution: "algoliasearch@npm:5.66.0"
   dependencies:
-    "@algolia/abtesting": "npm:1.26.0"
-    "@algolia/client-abtesting": "npm:5.60.0"
-    "@algolia/client-analytics": "npm:5.60.0"
-    "@algolia/client-common": "npm:5.60.0"
-    "@algolia/client-insights": "npm:5.60.0"
-    "@algolia/client-personalization": "npm:5.60.0"
-    "@algolia/client-query-suggestions": "npm:5.60.0"
-    "@algolia/client-search": "npm:5.60.0"
-    "@algolia/ingestion": "npm:1.60.0"
-    "@algolia/monitoring": "npm:1.60.0"
-    "@algolia/recommend": "npm:5.60.0"
-    "@algolia/requester-browser-xhr": "npm:5.60.0"
-    "@algolia/requester-fetch": "npm:5.60.0"
-    "@algolia/requester-node-http": "npm:5.60.0"
-  checksum: 10/aaad71f72886ca423d637d119d2ea8b069327d8aefe7bd706de4af0a1192ce0b13d5d54ed6b8ce1ca638908d292038a55e255cf3d09f50c5155fc293038baa75
+    "@algolia/abtesting": "npm:1.32.0"
+    "@algolia/client-abtesting": "npm:5.66.0"
+    "@algolia/client-analytics": "npm:5.66.0"
+    "@algolia/client-common": "npm:5.66.0"
+    "@algolia/client-insights": "npm:5.66.0"
+    "@algolia/client-personalization": "npm:5.66.0"
+    "@algolia/client-query-suggestions": "npm:5.66.0"
+    "@algolia/client-search": "npm:5.66.0"
+    "@algolia/ingestion": "npm:1.66.0"
+    "@algolia/monitoring": "npm:1.66.0"
+    "@algolia/recommend": "npm:5.66.0"
+    "@algolia/requester-browser-xhr": "npm:5.66.0"
+    "@algolia/requester-fetch": "npm:5.66.0"
+    "@algolia/requester-node-http": "npm:5.66.0"
+  checksum: 10/8f8306217bd67e3a0be011e6676c57504e3af469ba53e27a0b8a79f745888e047efd52cf93710af6603301e273edc1dd9da9cd6dfea228a01e654b3fa122ed35
   languageName: node
   linkType: hard
 
