@@ -5,9 +5,9 @@
   },
   "dependencies": {
     "@algolia/requester-fetch": "5.60.0",
-    "@aws-sdk/client-dynamodb": "3.1158.0",
-    "@aws-sdk/client-sqs": "3.1158.0",
-    "@aws-sdk/util-dynamodb": "3.996.9",
+    "@aws-sdk/client-dynamodb": "3.1189.0",
+    "@aws-sdk/client-sqs": "3.1189.0",
+    "@aws-sdk/util-dynamodb": "3.996.10",
     "@fast-csv/format": "5.0.8",
     "@hackercamp/lib": "workspace:*",
     "@hckr_/cloudflare-pages-plugin-rollbar": "1.1.4",
