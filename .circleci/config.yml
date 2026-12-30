@@ -95,8 +95,12 @@ jobs:
     steps:
       - checkout
       - pulumi/login
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
@@ -125,8 +129,12 @@ jobs:
     steps:
       - checkout
       - pulumi/login
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
@@ -148,8 +156,12 @@ jobs:
     resource_class: arm.medium
     steps:
       - checkout
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
@@ -168,8 +180,12 @@ jobs:
     resource_class: arm.medium
     steps:
       - checkout
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
@@ -199,8 +215,12 @@ jobs:
       ROLLBAR_ACCESS_TOKEN: << parameters.rollbar_access_token >>
     steps:
       - checkout
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       # TODO: split install conditionally to razor thin focuses by sitename
       - node/install-packages:
           pkg-manager: yarn-berry
@@ -279,8 +299,12 @@ jobs:
       - checkout
       - attach_workspace:
           at: ~/project
-      - node/install:
-          install-yarn: true
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
       # TODO: split install conditionally to razor thin focuses by sitename
       - node/install-packages:
           pkg-manager: yarn-berry
