@@ -3,3 +3,6 @@
 node_modules/
 .blendid/
 .DS_Store
+# Migration export artifacts (HANDOVER-P1) hold PII (opt-out emails, Postmark
+# payloads) — generated locally, never committed.
+scripts/data/*.ndjson

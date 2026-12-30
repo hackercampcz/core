@@ -1,6 +1,9 @@
 export interface Env {
   API_HOST: string;
 
+  /** Service binding to hc-api-core (P0 inc 2); the admin import lane reads it from P1. */
+  API_CORE: Fetcher;
+
   AWS_ACCESS_KEY_ID: string;
   AWS_SECRET_ACCESS_KEY: string;
   AWS_REGION: string;

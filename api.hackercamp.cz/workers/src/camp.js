@@ -39,6 +39,23 @@ export class CampDO {
       return Response.json({ emails: stored === undefined ? [] : Array.from(stored) });
     }
 
+    // Bulk merge for the import lane (HANDOVER-P1.md inc 2): one
+    // read–modify–write per year instead of one request per email. The Set
+    // union makes the import idempotent by key — re-running converges.
+    if (request.method === "POST" && pathname === "/merge") {
+      const { emails } = await request.json();
+      if (!Array.isArray(emails) || emails.some(email => !email)) {
+        return Response.json({ error: "emails must be a non-empty-string array" }, { status: 400 });
+      }
+      const stored = await this.state.storage.get("optouts");
+      const optouts = new Set(stored ?? []);
+      for (const email of emails) {
+        optouts.add(email);
+      }
+      await this.state.storage.put("optouts", Array.from(optouts));
+      return Response.json({ status: "ok", count: optouts.size });
+    }
+
     return new Response("Not found", { status: 404 });
   }
 }
