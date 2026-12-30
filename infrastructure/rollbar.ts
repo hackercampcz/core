@@ -28,7 +28,7 @@ export function createRollbar() {
   const serverToken = new rollbar.ProjectAccessToken("hc-api-core-server-token", {
     projectId: project.projectId.apply(id => Number(id)),
     name: "hc-api-core server token",
-    scopes: ["postServerItem"]
+    scopes: ["post_server_item"]
   });
 
   return {
