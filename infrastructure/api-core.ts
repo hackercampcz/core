@@ -68,8 +68,27 @@ function permissionGroupId(
  * Worker as a `secret_text` binding named `ROLLBAR_SERVER_TOKEN`, matching
  * what `src/rollbar.js` reads from `env`. It is a Pulumi output reference —
  * the token never lands in the repo.
+ *
+ * P1 (HANDOVER-P1.md inc 1): the Worker gains its `CampDO` — one Durable
+ * Object per camp year, SQLite storage backend from day one (MIGRATION-
+ * DESIGN.md §2.1/§2.4). The provider has no standalone DO-namespace
+ * resource; namespaces are created the wrangler way, through the script's
+ * `migrations` (`newSqliteClasses`), and bound via a
+ * `durable_object_namespace` binding on the script. The active camp `year`
+ * rides along as a plain-text binding (design §5: the worker needs it for
+ * the SubscriptionChange opt-out write).
+ *
+ * Residual risk, stated (review round finding): `pulumi preview` does not
+ * exercise the script upload — API acceptance of the migrations + DO
+ * binding shape is provable only at `pulumi up`, the same class as P0's
+ * `environment` incident. The first trunk `up` after this lands is the
+ * proof; if the API rejects the shape, that is a stop-and-report moment,
+ * not a workaround. The first `up` also settles whether re-sending the
+ * same `newTag` ("campdo-v1") on later script updates is accepted
+ * idempotently or rejected as a stale tag — watch for that in the
+ * transcript before the second DO-touching change.
  */
-export function createApiCore({ accountId, compatibilityDate, rollbarServerToken }) {
+export function createApiCore({ accountId, compatibilityDate, rollbarServerToken, year }) {
   const bucket = new cloudflare.R2Bucket("hc-basin", {
     accountId,
     name: "hc-basin"
@@ -215,8 +234,22 @@ export function createApiCore({ accountId, compatibilityDate, rollbarServerToken
           type: "secret_text",
           name: "ROLLBAR_SERVER_TOKEN",
           text: rollbarServerToken
+        },
+        {
+          type: "durable_object_namespace",
+          name: "CAMPS",
+          className: "CampDO"
+        },
+        {
+          type: "plain_text",
+          name: "year",
+          text: year
         }
-      ]
+      ],
+      migrations: {
+        newTag: "campdo-v1",
+        newSqliteClasses: ["CampDO"]
+      }
     },
     { dependsOn: [stream] }
   );

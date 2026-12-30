@@ -6,4 +6,13 @@
   "name": "hc-api-core",
   "main": "src/index.js",
   "compatibility_date": "2026-09-01",
+  // P1 (HANDOVER-P1.md inc 1): the CampDO binding, mirroring the Pulumi
+  // script's durable_object_namespace binding + newSqliteClasses migration.
+  "durable_objects": {
+    "bindings": [{ "name": "CAMPS", "class_name": "CampDO" }],
+  },
+  "migrations": [{ "tag": "campdo-v1", "new_sqlite_classes": ["CampDO"] }],
+  // Mirrors the Pulumi `year` plain-text binding (infrastructure config
+  // `hackercamp:year`) — local development only; update with the active year.
+  "vars": { "year": "2026" },
 }

@@ -99,7 +99,8 @@ export const rollbarCore = createRollbar();
 export const apiCore = createApiCore({
   accountId: account.id,
   compatibilityDate,
-  rollbarServerToken: rollbarCore.accessToken
+  rollbarServerToken: rollbarCore.accessToken,
+  year: config.require("year")
 });
 
 const webPages = new cloudflare.PagesProject("web", {
@@ -261,8 +262,10 @@ const apiPages = new cloudflare.PagesProject("api", {
       kvNamespaces: {
         HCKR_KV: { namespaceId: hckrKv.id }
       },
-      // P0 increment 2: inert service binding — no Pages function reads API_CORE until P1.
-      // Preview stays without the binding; P1 adds it together with the webhook flip.
+      // Service binding to hc-api-core (P0 increment 2). Production only —
+      // there is no preview lane (Aleš, Dec 30): P1 adds no preview binding
+      // and rehearses nothing on preview; verification is tests before
+      // production, Rollbar after (HANDOVER-P1.md §1).
       // environment is set explicitly: the provider bridge errors on the omitted
       // (computed) field at apply time — "unexpected unknown value".
       services: {
