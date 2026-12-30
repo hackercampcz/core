@@ -2,6 +2,7 @@ import * as cloudflare from "@pulumi/cloudflare";
 import * as pulumi from "@pulumi/pulumi";
 import { Output } from "@pulumi/pulumi";
 import * as fs from "node:fs";
+import { createApiCore } from "./api-core";
 import { registerAutoTags } from "./autotag";
 import { createDB, createQueues } from "./aws";
 import { readTemplates } from "./communication";
@@ -91,6 +92,8 @@ export const dataTables = {
 };
 
 export const apiUrl = new URL("/v2/", `https://${apiDomain}`).href;
+
+export const apiCore = createApiCore({ accountId: account.id });
 
 const webPages = new cloudflare.PagesProject("web", {
   accountId: account.id,
