@@ -1,0 +1,44 @@
+{
+    "compilerOptions": {
+        // Output
+        "outDir": "bin",
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+        "stripInternal": true,
+        // Environment
+        "target": "ES2022",
+        "module": "nodenext",
+        "moduleResolution": "nodenext",
+        "moduleDetection": "force",
+        "types": ["node"],
+        // Type Checking
+        "strict": true,
+        "noFallthroughCasesInSwitch": true,
+        "noImplicitReturns": true,
+        "skipLibCheck": true
+    },
+    "files": [
+        "config/index.ts",
+        "config/vars.ts",
+        "getProject.ts",
+        "getProjectAccessToken.ts",
+        "getProjectAccessTokens.ts",
+        "getProjects.ts",
+        "getTeam.ts",
+        "index.ts",
+        "integration.ts",
+        "notification.ts",
+        "project.ts",
+        "projectAccessToken.ts",
+        "provider.ts",
+        "serviceLink.ts",
+        "team.ts",
+        "teamUser.ts",
+        "types/index.ts",
+        "types/input.ts",
+        "types/output.ts",
+        "user.ts",
+        "utilities.ts"
+    ]
+}

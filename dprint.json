@@ -22,6 +22,7 @@
   },
   "excludes": [
     "**/node_modules",
+    "**/sdks",
     "**/*-lock.json",
     "**/rollbar.njk",
     ".yarn/",

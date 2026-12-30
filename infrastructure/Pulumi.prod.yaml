@@ -39,3 +39,4 @@ environment:
   - hackercamp-rollbar
   - hackercamp-slack
   - rarous-cloudflare
+  - rarous-rollbar

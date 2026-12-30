@@ -1,3 +1,9 @@
 name: hackercamp
 runtime: nodejs
 description: Infrastructure of HackerCamp.cz
+packages:
+  rollbar:
+    source: terraform-provider
+    version: 1.5.1
+    parameters:
+      - rollbar/rollbar

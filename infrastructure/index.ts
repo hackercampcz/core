@@ -7,6 +7,7 @@ import { registerAutoTags } from "./autotag";
 import { createDB, createQueues } from "./aws";
 import { readTemplates } from "./communication";
 import * as postmark from "./postmark";
+import { createRollbar } from "./rollbar";
 
 registerAutoTags({
   "user:Project": pulumi.getProject(),
@@ -94,6 +95,8 @@ export const dataTables = {
 export const apiUrl = new URL("/v2/", `https://${apiDomain}`).href;
 
 export const apiCore = createApiCore({ accountId: account.id });
+
+export const rollbarCore = createRollbar();
 
 const webPages = new cloudflare.PagesProject("web", {
   accountId: account.id,

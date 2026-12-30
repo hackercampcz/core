@@ -8,6 +8,7 @@
     "@pulumi/aws": "7.51.1",
     "@pulumi/cloudflare": "6.23.1",
     "@pulumi/pulumi": "3.272.0",
+    "@pulumi/rollbar": "file:sdks/rollbar",
     "esbuild": "0.28.2",
     "marked": "18.1.2"
   },
