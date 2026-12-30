@@ -358,6 +358,7 @@ workflows:
               only: trunk
       - test-donut
       - test-lib
+      - test-api-core
       - build-website:
           name: build-donut
           site_name: donut.hackercamp.cz
