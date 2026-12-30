@@ -1,31 +1,71 @@
 import * as cloudflare from "@pulumi/cloudflare";
 import * as pulumi from "@pulumi/pulumi";
-import * as crypto from "crypto";
 
 /**
- * RBAC permission group granting R2 object write on account API tokens.
- * Resolved by name at plan time (the group ID is an opaque per-account hash).
+ * RBAC permission groups the sink token needs, resolved by name at plan time
+ * (the group IDs are opaque per-account hashes). The names are the legacy
+ * Basin Catalog identifiers the API still serves — see
+ * https://developers.cloudflare.com/basin-pipelines/reference/terraform/.
+ * URL-encoded per the provider's data-source contract.
  */
-const R2_BUCKET_WRITE_GROUP = "Workers R2 Storage Bucket Item Write";
+const R2_BUCKET_WRITE_GROUP = "Workers%20R2%20Storage%20Bucket%20Item%20Write";
+const R2_DATA_CATALOG_WRITE_GROUP = "Workers%20R2%20Data%20Catalog%20Write";
+
+/**
+ * Resolves an account RBAC permission group ID by (URL-encoded) name, the
+ * way the Basin Pipelines Terraform reference resolves its sink-token
+ * groups.
+ */
+function permissionGroupId(
+  accountId: pulumi.Output<string>,
+  name: string
+): pulumi.Output<string> {
+  return accountId.apply(id =>
+    cloudflare
+      .getAccountApiTokenPermissionGroupsListOutput({ accountId: id, name })
+      .results.apply(groups => {
+        if (groups.length === 0) {
+          throw new Error(
+            `permission group "${name}" not found in the account`
+          );
+        }
+        return groups[0].id;
+      })
+  );
+}
 
 /**
  * createApiCore provisions the Postmark Basin lane (MIGRATION-DESIGN.md §2.3):
- * an R2 bucket for the Iceberg sink, a PipelineStream carrying the thin flat
- * schema, and a Pipeline that transforms stream rows into the basinCatalog
- * sink. Returns the stack outputs (stream ID, bucket name, pipeline ID).
+ * an R2 bucket with the Basin Catalog enabled, a PipelineStream carrying the
+ * webhook-verbatim schema, a scoped account API token, and a Pipeline that
+ * transforms stream rows into the basinCatalog sink. Returns the stack
+ * outputs (stream ID, bucket name, pipeline ID).
  *
- * The stream schema is immutable after creation — see HANDOVER-P0.md §4. The
- * column names and types are pinned there; everything else is an implementing
- * default to confirm before the first `pulumi up`: required flags (all true
- * except `tag`), received_at unit "millisecond", format json + rfc3339, bucket
- * name "hc-basin", and the sink name + SQL. The HTTP endpoint is disabled
- * (Aleš decision): the only HTTP access is through api.hackercamp.cz;
- * ingestion rides the worker binding.
+ * The sink credentials follow the official Basin Pipelines Terraform
+ * reference: an ACCOUNT API token scoped to the R2-write and data-catalog
+ * write permission groups, handed to the sink as `config.token`. A user
+ * API token cannot work here — the provider authenticates with an
+ * account-scoped token, and the user-token endpoints 403 (code 9109).
+ *
+ * The stream schema is immutable after creation. Per Aleš's decision
+ * (Dec 2026) it mirrors the Postmark webhook payloads verbatim — PascalCase
+ * field names exactly as Postmark sends them, no transformation on our side —
+ * covering Delivery, Open, Click, Bounce and SpamComplaint; Inbound is
+ * excluded (the app has no inbound mailbox). No field is required, so no
+ * record is ever rejected for a missing field; timestamps store at
+ * millisecond precision; nested objects land as json. The HTTP endpoint is
+ * disabled (Aleš decision): the only HTTP access is through
+ * api.hackercamp.cz; ingestion rides the worker binding.
  */
 export function createApiCore({ accountId }) {
   const bucket = new cloudflare.R2Bucket("hc-basin", {
     accountId,
     name: "hc-basin"
+  });
+
+  const catalog = new cloudflare.R2DataCatalog("hc-basin-catalog", {
+    accountId,
+    bucketName: bucket.name
   });
 
   const stream = new cloudflare.PipelineStream("postmark-events", {
@@ -41,12 +81,43 @@ export function createApiCore({ accountId }) {
     },
     schema: {
       fields: [
-        { name: "message_id", type: "string", required: true },
-        { name: "record_type", type: "string", required: true },
-        { name: "recipient", type: "string", required: true },
-        { name: "tag", type: "string", required: false },
-        { name: "received_at", type: "timestamp", unit: "millisecond", required: true },
-        { name: "payload", type: "string", required: true }
+        // Common to every record type
+        { name: "RecordType", type: "string" },
+        { name: "MessageStream", type: "string" },
+        { name: "MessageID", type: "string" },
+        { name: "Tag", type: "string" },
+        { name: "Metadata", type: "json" },
+        // Delivery
+        { name: "ServerID", type: "int64" },
+        { name: "Recipient", type: "string" },
+        { name: "DeliveredAt", type: "timestamp", unit: "millisecond" },
+        { name: "Details", type: "string" },
+        // Open
+        { name: "FirstOpen", type: "bool" },
+        { name: "Client", type: "json" },
+        { name: "OS", type: "json" },
+        { name: "Platform", type: "string" },
+        { name: "UserAgent", type: "string" },
+        { name: "ReadSeconds", type: "int64" },
+        { name: "Geo", type: "json" },
+        { name: "ReceivedAt", type: "timestamp", unit: "millisecond" },
+        // Click
+        { name: "ClickLocation", type: "string" },
+        { name: "OriginalLink", type: "string" },
+        // Bounce / SpamComplaint
+        { name: "ID", type: "int64" },
+        { name: "Type", type: "string" },
+        { name: "TypeCode", type: "int64" },
+        { name: "Name", type: "string" },
+        { name: "Description", type: "string" },
+        { name: "Email", type: "string" },
+        { name: "From", type: "string" },
+        { name: "BouncedAt", type: "timestamp", unit: "millisecond" },
+        { name: "DumpAvailable", type: "bool" },
+        { name: "Inactive", type: "bool" },
+        { name: "CanActivate", type: "bool" },
+        { name: "Subject", type: "string" },
+        { name: "Content", type: "string" }
       ]
     },
     workerBinding: {
@@ -54,33 +125,23 @@ export function createApiCore({ accountId }) {
     }
   });
 
-  // The Basin sink writes to R2 through S3-compatible credentials derived
-  // from a user API token: access key ID = the token ID, secret access
-  // key = the SHA-256 hash of the token value (Cloudflare R2 S3 API docs).
-  // The token is scoped to this bucket only, via the R2-write permission
-  // group resolved by name.
-  const r2WriteGroup = cloudflare.getApiTokenPermissionGroupsListOutput({
-    name: R2_BUCKET_WRITE_GROUP
-  });
-  const r2WriteGroupId = r2WriteGroup.results.apply(groups => {
-    const match = groups.find(group => group.name === R2_BUCKET_WRITE_GROUP);
-    if (!match) {
-      throw new Error(
-        `permission group "${R2_BUCKET_WRITE_GROUP}" not found in the account`
-      );
-    }
-    return match.id;
-  });
-  const sinkToken = new cloudflare.ApiToken("hc-basin-sink", {
+  // Policy shape per the Basin Pipelines Terraform reference: one allow
+  // policy, both R2 write groups, account-level resource.
+  const sinkToken = new cloudflare.AccountToken("hc-basin-sink", {
+    accountId,
     name: "hc-basin-pipeline-sink",
     policies: pulumi
-      .all([r2WriteGroupId, accountId, bucket.name])
-      .apply(([groupId, acct, bucketName]) => [
+      .all([
+        permissionGroupId(accountId, R2_BUCKET_WRITE_GROUP),
+        permissionGroupId(accountId, R2_DATA_CATALOG_WRITE_GROUP),
+        accountId
+      ])
+      .apply(([writeId, catalogWriteId, acct]) => [
         {
           effect: "allow",
-          permissionGroups: [{ id: groupId }],
+          permissionGroups: [{ id: writeId }, { id: catalogWriteId }],
           resources: JSON.stringify({
-            [`com.cloudflare.edge.r2.bucket.${acct}_default_${bucketName}`]: "*"
+            [`com.cloudflare.api.account.${acct}`]: "*"
           })
         }
       ])
@@ -89,19 +150,19 @@ export function createApiCore({ accountId }) {
   const sink = new cloudflare.PipelineSink("basin-catalog", {
     accountId,
     name: "basin_catalog",
-    type: "r2",
+    type: "r2_data_catalog",
+    format: {
+      type: "parquet",
+      compression: "zstd"
+    },
+    schema: {
+      fields: []
+    },
     config: {
       accountId,
       bucket: bucket.name,
-      credentials: pulumi
-        .all([sinkToken.id, sinkToken.value])
-        .apply(([tokenId, tokenValue]) => ({
-          accessKeyId: tokenId,
-          secretAccessKey: crypto
-            .createHash("sha256")
-            .update(tokenValue)
-            .digest("hex")
-        }))
+      tableName: catalog.name,
+      token: sinkToken.value
     }
   });
 
