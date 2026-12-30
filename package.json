@@ -21,6 +21,7 @@
   },
   "workspaces": [
     "api.hackercamp.cz",
+    "api.hackercamp.cz/workers",
     "donut.hackercamp.cz",
     "www.hackercamp.cz",
     "lib",

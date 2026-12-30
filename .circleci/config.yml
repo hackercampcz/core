@@ -198,6 +198,30 @@ jobs:
           template: basic_fail_1
           channel: ntf-donut
 
+  test-api-core:
+    executor:
+      name: node/default
+    resource_class: arm.medium
+    steps:
+      - checkout
+      - node/install
+      - run:
+          name: Enable Corepack
+          command: |
+            npm install -g corepack
+            corepack enable --install-directory="/home/circleci/bin"
+      - node/install-packages:
+          pkg-manager: yarn-berry
+          with-cache: false
+          override-ci-command: yarn workspaces focus @hackercamp/api-core
+      - run:
+          name: Test @hackercamp/api-core
+          command: yarn workspace @hackercamp/api-core test
+      - slack/notify:
+          event: fail
+          template: basic_fail_1
+          channel: ntf-donut
+
   build-website:
     parameters:
       site_name:
@@ -378,6 +402,7 @@ workflows:
           requires:
             - provision
             - test-lib
+            - test-api-core
       - deploy-site:
           name: deploy-api
           project_name: hackercamp-api

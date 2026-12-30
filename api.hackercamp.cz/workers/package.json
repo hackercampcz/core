@@ -1,0 +1,16 @@
+{
+  "name": "@hackercamp/api-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261028.1",
+    "vite": "8.4.6",
+    "vitest": "5.1.2",
+    "workerd": "1.20261225.1",
+    "wrangler": "4.154.0"
+  }
+}

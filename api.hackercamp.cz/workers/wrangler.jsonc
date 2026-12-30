@@ -1,0 +1,11 @@
+{
+  // hc-api-core — the target-runtime skeleton (MIGRATION-DESIGN.md §1).
+  // The pipelines binding carries a placeholder stream ID until the first
+  // provision creates the stream (HANDOVER-P0.md §2 step 4); the deploy job
+  // lands with the real ID.
+  "name": "hc-api-core",
+  "main": "src/index.js",
+  "compatibility_date": "2026-09-01",
+  // @nonInheritable: if named environments are ever added, repeat this binding in each.
+  "pipelines": [{ "binding": "POSTMARK_LOG", "stream": "STREAM_ID_PLACEHOLDER" }],
+}
