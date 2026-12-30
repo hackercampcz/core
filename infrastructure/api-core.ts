@@ -1,4 +1,12 @@
 import * as cloudflare from "@pulumi/cloudflare";
+import * as pulumi from "@pulumi/pulumi";
+import * as crypto from "crypto";
+
+/**
+ * RBAC permission group granting R2 object write on account API tokens.
+ * Resolved by name at plan time (the group ID is an opaque per-account hash).
+ */
+const R2_BUCKET_WRITE_GROUP = "Workers R2 Storage Bucket Item Write";
 
 /**
  * createApiCore provisions the Postmark Basin lane (MIGRATION-DESIGN.md §2.3):
@@ -46,13 +54,54 @@ export function createApiCore({ accountId }) {
     }
   });
 
+  // The Basin sink writes to R2 through S3-compatible credentials derived
+  // from a user API token: access key ID = the token ID, secret access
+  // key = the SHA-256 hash of the token value (Cloudflare R2 S3 API docs).
+  // The token is scoped to this bucket only, via the R2-write permission
+  // group resolved by name.
+  const r2WriteGroup = cloudflare.getApiTokenPermissionGroupsListOutput({
+    name: R2_BUCKET_WRITE_GROUP
+  });
+  const r2WriteGroupId = r2WriteGroup.results.apply(groups => {
+    const match = groups.find(group => group.name === R2_BUCKET_WRITE_GROUP);
+    if (!match) {
+      throw new Error(
+        `permission group "${R2_BUCKET_WRITE_GROUP}" not found in the account`
+      );
+    }
+    return match.id;
+  });
+  const sinkToken = new cloudflare.ApiToken("hc-basin-sink", {
+    name: "hc-basin-pipeline-sink",
+    policies: pulumi
+      .all([r2WriteGroupId, accountId, bucket.name])
+      .apply(([groupId, acct, bucketName]) => [
+        {
+          effect: "allow",
+          permissionGroups: [{ id: groupId }],
+          resources: JSON.stringify({
+            [`com.cloudflare.edge.r2.bucket.${acct}_default_${bucketName}`]: "*"
+          })
+        }
+      ])
+  });
+
   const sink = new cloudflare.PipelineSink("basin-catalog", {
     accountId,
     name: "basin_catalog",
     type: "r2",
     config: {
       accountId,
-      bucket: bucket.name
+      bucket: bucket.name,
+      credentials: pulumi
+        .all([sinkToken.id, sinkToken.value])
+        .apply(([tokenId, tokenValue]) => ({
+          accessKeyId: tokenId,
+          secretAccessKey: crypto
+            .createHash("sha256")
+            .update(tokenValue)
+            .digest("hex")
+        }))
     }
   });
 
