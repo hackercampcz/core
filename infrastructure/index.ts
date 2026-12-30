@@ -260,6 +260,11 @@ const apiPages = new cloudflare.PagesProject("api", {
       },
       kvNamespaces: {
         HCKR_KV: { namespaceId: hckrKv.id }
+      },
+      // P0 increment 2: inert service binding — no Pages function reads API_CORE until P1.
+      // Preview stays without the binding; P1 adds it together with the webhook flip.
+      services: {
+        API_CORE: { service: "hc-api-core" }
       }
     }
   }
