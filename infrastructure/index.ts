@@ -263,8 +263,10 @@ const apiPages = new cloudflare.PagesProject("api", {
       },
       // P0 increment 2: inert service binding — no Pages function reads API_CORE until P1.
       // Preview stays without the binding; P1 adds it together with the webhook flip.
+      // environment is set explicitly: the provider bridge errors on the omitted
+      // (computed) field at apply time — "unexpected unknown value".
       services: {
-        API_CORE: { service: "hc-api-core" }
+        API_CORE: { service: "hc-api-core", environment: "production" }
       }
     }
   }
