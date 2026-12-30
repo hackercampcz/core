@@ -11,6 +11,7 @@ export async function onRequestGet({ env }) {
     headers: {
       "Authorization": `Bearer ${bearer}`,
       "Accept": "application/json",
+      "origin": "https://hub.nfctron.com/",
       "referer": "https://hub.nfctron.com/",
       "user-agent": userAgent
     },
