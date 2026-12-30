@@ -70,7 +70,7 @@ export function createApiCore({ accountId }) {
 
   const stream = new cloudflare.PipelineStream("postmark-events", {
     accountId,
-    name: "postmark_events",
+    name: "postmark_events_stream",
     format: {
       type: "json",
       timestampFormat: "rfc3339"
@@ -147,9 +147,9 @@ export function createApiCore({ accountId }) {
       ])
   });
 
-  const sink = new cloudflare.PipelineSink("basin-catalog", {
+  const sink = new cloudflare.PipelineSink("postmark-events-sink", {
     accountId,
-    name: "basin_catalog",
+    name: "postmark_events",
     type: "r2_data_catalog",
     format: {
       type: "parquet",
@@ -167,11 +167,11 @@ export function createApiCore({ accountId }) {
   });
 
   const pipeline = new cloudflare.Pipeline(
-    "postmark-basin",
+    "postmark-pipeline",
     {
       accountId,
-      name: "postmark_basin",
-      sql: "insert into basin_catalog select * from postmark_events;"
+      name: "postmark",
+      sql: "insert into postmark_events select * from postmark_events_stream;"
     },
     { dependsOn: [stream, sink] }
   );
