@@ -94,7 +94,7 @@ export const dataTables = {
 
 export const apiUrl = new URL("/v2/", `https://${apiDomain}`).href;
 
-export const apiCore = createApiCore({ accountId: account.id });
+export const apiCore = createApiCore({ accountId: account.id, compatibilityDate });
 
 export const rollbarCore = createRollbar();
 

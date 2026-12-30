@@ -1,5 +1,7 @@
 import * as cloudflare from "@pulumi/cloudflare";
 import * as pulumi from "@pulumi/pulumi";
+import * as path from "node:path";
+import { buildWorker } from "./worker-builder";
 
 /**
  * RBAC permission groups the sink token needs, resolved by name at plan time
@@ -56,8 +58,13 @@ function permissionGroupId(
  * millisecond precision; nested objects land as json. The HTTP endpoint is
  * disabled (Aleš decision): the only HTTP access is through
  * api.hackercamp.cz; ingestion rides the worker binding.
+ *
+ * The `hc-api-core` Worker is deployed here, not by wrangler: bindings to
+ * Workers ride Pulumi resources (Aleš decision), so the script content and
+ * its `POSTMARK_LOG` pipelines binding are uploaded together via
+ * `cloudflare.WorkersScript`. `wrangler.jsonc` is local-development only.
  */
-export function createApiCore({ accountId }) {
+export function createApiCore({ accountId, compatibilityDate }) {
   const bucket = new cloudflare.R2Bucket("hc-basin", {
     accountId,
     name: "hc-basin"
@@ -176,9 +183,37 @@ export function createApiCore({ accountId }) {
     { dependsOn: [stream, sink] }
   );
 
+  // The hc-api-core Worker. Deployed through Pulumi (not wrangler) so the
+  // POSTMARK_LOG pipelines binding is part of the script's multipart-upload
+  // metadata. The entrypoint is bundled with esbuild (inlining the Rollbar
+  // dependency) into a single ESM string — Workers do not resolve node_modules
+  // at runtime. Source lives in the workspace at api.hackercamp.cz/workers;
+  // wrangler.jsonc there is local-development only.
+  const worker = new cloudflare.WorkersScript(
+    "hc-api-core",
+    {
+      accountId,
+      scriptName: "hc-api-core",
+      mainModule: "index.js",
+      content: buildWorker(
+        path.resolve(__dirname, "../api.hackercamp.cz/workers/src/index.js")
+      ),
+      compatibilityDate,
+      bindings: [
+        {
+          type: "pipelines",
+          name: "POSTMARK_LOG",
+          stream: stream.id
+        }
+      ]
+    },
+    { dependsOn: [stream] }
+  );
+
   return {
     streamId: stream.id,
     bucketName: bucket.name,
-    pipelineId: pipeline.id
+    pipelineId: pipeline.id,
+    workerName: worker.scriptName
   };
 }

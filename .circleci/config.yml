@@ -104,7 +104,7 @@ jobs:
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
-          override-ci-command: yarn workspaces focus @hackercamp/infrastructure @hackercamp/api @hackercamp/lib
+          override-ci-command: yarn workspaces focus @hackercamp/infrastructure @hackercamp/api @hackercamp/api-core @hackercamp/lib
       - run:
           working_directory: infrastructure
           command: pulumi stack select << parameters.stack_name >>
@@ -138,7 +138,7 @@ jobs:
       - node/install-packages:
           pkg-manager: yarn-berry
           with-cache: false
-          override-ci-command: yarn workspaces focus @hackercamp/infrastructure @hackercamp/api @hackercamp/lib
+          override-ci-command: yarn workspaces focus @hackercamp/infrastructure @hackercamp/api @hackercamp/api-core @hackercamp/lib
       - run:
           working_directory: infrastructure
           command: pulumi stack select << parameters.stack_name >>
