@@ -29,7 +29,7 @@ export function createRollbar() {
     projectId: project.projectId.apply(id => Number(id)),
     name: "hc-api-core server token",
     tokenType: "v2",
-    scopes: ["read", "post_server_item"]
+    scopes: ["post_server_item"]
   });
 
   return {
