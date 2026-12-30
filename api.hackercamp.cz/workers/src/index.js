@@ -1,5 +1,7 @@
 /** @typedef {import("./env").Env} Env */
 
+import { reportError } from "./rollbar.js";
+
 export default {
   /**
    * @param {Request} request
@@ -7,10 +9,15 @@ export default {
    * @returns {Promise<Response>}
    */
   async fetch(request, env) {
-    const { pathname } = new URL(request.url);
-    if (pathname === "/healthz") {
-      return Response.json({ status: "ok" });
+    try {
+      const { pathname } = new URL(request.url);
+      if (pathname === "/healthz") {
+        return Response.json({ status: "ok" });
+      }
+      return new Response("Not found", { status: 404 });
+    } catch (err) {
+      await reportError(env, err);
+      return new Response("Internal error", { status: 500 });
     }
-    return new Response("Not found", { status: 404 });
   }
 };

@@ -2909,6 +2909,7 @@ __metadata:
   dependencies:
     "@cloudflare/vitest-plugin": "npm:1.13.2"
     "@cloudflare/workers-types": "npm:5.20261028.1"
+    "@triptech/cloudflare-worker-rollbar": "npm:2.0.1"
     vite: "npm:8.4.6"
     vitest: "npm:5.1.2"
     workerd: "npm:1.20261225.1"
@@ -5815,6 +5816,18 @@ __metadata:
     magic-string: "npm:^0.30.21"
     string.prototype.matchall: "npm:^4.0.12"
   checksum: 10/2a8a4bd02499310792ccbccdef8fa736a85b0fb5bdb88e7d2d335d4f321db4242f7a4662d5424535976ed3379ece21a5d25a1ea49661099ab8436cd9b1ac1093
+  languageName: node
+  linkType: hard
+
+"@triptech/cloudflare-worker-rollbar@npm:2.0.1":
+  version: 2.0.1
+  resolution: "@triptech/cloudflare-worker-rollbar@npm:2.0.1"
+  peerDependencies:
+    "@cloudflare/workers-types": ">=4.0.0"
+  peerDependenciesMeta:
+    "@cloudflare/workers-types":
+      optional: true
+  checksum: 10/7199dd85f8a823262b253a2e964999a1023238c636331c38ecc9eba9030efa7f514a8f0c37e35f69193026def4292b5a338f77affc4a609a8d19ea0adaa3a93c
   languageName: node
   linkType: hard
 
