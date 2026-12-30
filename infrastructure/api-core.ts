@@ -49,7 +49,7 @@ export function createApiCore({ accountId }) {
   const sink = new cloudflare.PipelineSink("basin-catalog", {
     accountId,
     name: "basin_catalog",
-    type: "basinCatalog",
+    type: "r2",
     config: {
       accountId,
       bucket: bucket.name
