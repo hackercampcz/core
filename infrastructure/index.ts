@@ -94,9 +94,13 @@ export const dataTables = {
 
 export const apiUrl = new URL("/v2/", `https://${apiDomain}`).href;
 
-export const apiCore = createApiCore({ accountId: account.id, compatibilityDate });
-
 export const rollbarCore = createRollbar();
+
+export const apiCore = createApiCore({
+  accountId: account.id,
+  compatibilityDate,
+  rollbarServerToken: rollbarCore.accessToken
+});
 
 const webPages = new cloudflare.PagesProject("web", {
   accountId: account.id,

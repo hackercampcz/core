@@ -63,8 +63,13 @@ function permissionGroupId(
  * Workers ride Pulumi resources (Aleš decision), so the script content and
  * its `POSTMARK_LOG` pipelines binding are uploaded together via
  * `cloudflare.WorkersScript`. `wrangler.jsonc` is local-development only.
+ *
+ * The Rollbar server access token (from `createRollbar`) is handed to the
+ * Worker as a `secret_text` binding named `ROLLBAR_SERVER_TOKEN`, matching
+ * what `src/rollbar.js` reads from `env`. It is a Pulumi output reference —
+ * the token never lands in the repo.
  */
-export function createApiCore({ accountId, compatibilityDate }) {
+export function createApiCore({ accountId, compatibilityDate, rollbarServerToken }) {
   const bucket = new cloudflare.R2Bucket("hc-basin", {
     accountId,
     name: "hc-basin"
@@ -188,7 +193,8 @@ export function createApiCore({ accountId, compatibilityDate }) {
   // metadata. The entrypoint is bundled with esbuild (inlining the Rollbar
   // dependency) into a single ESM string — Workers do not resolve node_modules
   // at runtime. Source lives in the workspace at api.hackercamp.cz/workers;
-  // wrangler.jsonc there is local-development only.
+  // wrangler.jsonc there is local-development only. The Rollbar server token
+  // rides along as a secret_text binding (env.ROLLBAR_SERVER_TOKEN).
   const worker = new cloudflare.WorkersScript(
     "hc-api-core",
     {
@@ -204,6 +210,11 @@ export function createApiCore({ accountId, compatibilityDate }) {
           type: "pipelines",
           name: "POSTMARK_LOG",
           stream: stream.id
+        },
+        {
+          type: "secret_text",
+          name: "ROLLBAR_SERVER_TOKEN",
+          text: rollbarServerToken
         }
       ]
     },
