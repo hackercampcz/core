@@ -2912,7 +2912,7 @@ __metadata:
     fast-xml-parser: "npm:5.12.2"
     immutable: "npm:5.1.9"
     jsonwebtoken: "npm:9.0.3"
-    rollbar: "npm:4.2.0"
+    rollbar: "npm:4.2.1"
     wrangler: "npm:4.177.0"
   languageName: unknown
   linkType: soft
@@ -2952,7 +2952,7 @@ __metadata:
     open-props: "npm:1.7.23"
     postcss-jit-props: "npm:1.0.16"
     qreator: "npm:10.0.3"
-    rollbar: "npm:4.2.0"
+    rollbar: "npm:4.2.1"
     vite: "npm:8.3.7"
     vitest: "npm:5.1.2"
     vitest-localstorage-mock: "npm:^0.1.2"
@@ -5219,28 +5219,28 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rrweb/record@npm:^2.0.0-alpha.18":
-  version: 2.1.6
-  resolution: "@rrweb/record@npm:2.1.6"
+"@rrweb/record@npm:^2.2.2":
+  version: 2.4.2
+  resolution: "@rrweb/record@npm:2.4.2"
   dependencies:
-    "@rrweb/types": "npm:^2.1.6"
-    "@rrweb/utils": "npm:^2.1.6"
-    rrweb: "npm:^2.1.6"
-  checksum: 10/dac12443fc0666a2483358981c97d4d8d68e46f54029008cffd05d0f717637325fde7f6b35b89db522c155093a7399386621b8802e6b32d33e68d1164b383f71
+    "@rrweb/types": "npm:^2.4.2"
+    "@rrweb/utils": "npm:^2.4.2"
+    rrweb: "npm:^2.4.2"
+  checksum: 10/0ae78c4c42d805f09f5097a46292b66fd9f0ec7e1c978748a916021495e0253bb9c44589fc88e78c85961a4991b20f82e52652cb8dbaecab0c6dd44605fdb526
   languageName: node
   linkType: hard
 
-"@rrweb/types@npm:^2.1.6":
-  version: 2.1.6
-  resolution: "@rrweb/types@npm:2.1.6"
-  checksum: 10/54146a990d507285a0d2669ff9ddabcfbe06c31dcc80794f313967aceb66bd9fa3b560965a23be27408d654d1e71e995684bbf04f012168153b2f3f1a7238dce
+"@rrweb/types@npm:^2.4.2":
+  version: 2.4.2
+  resolution: "@rrweb/types@npm:2.4.2"
+  checksum: 10/6f5ea132e3818886a2ba012c60d8a175d4afde76163a8ac5acd0bf2167d469111437bd5b5e5aa4c47d834805ee5453c928faf8d962d7860a325d2432b86894f9
   languageName: node
   linkType: hard
 
-"@rrweb/utils@npm:^2.1.6":
-  version: 2.1.6
-  resolution: "@rrweb/utils@npm:2.1.6"
-  checksum: 10/43bbd958d3ae5a241c0f8967bb8fa37d13f247240ddd60654d671db1a4fd9ba33b0b51fad51732e0421becb15b3903e1cd80d00816d8fdbf9b32de1beb178be8
+"@rrweb/utils@npm:^2.4.2":
+  version: 2.4.2
+  resolution: "@rrweb/utils@npm:2.4.2"
+  checksum: 10/d766d26a5c622d5e2232495d616f9f42a3172254fb0a8bab5f49ce18bb1954e6114dd83dfbe1bbfbe8815f1e9e80da0579ede163e06523faa829ae809c538e45
   languageName: node
   linkType: hard
 
@@ -9636,15 +9636,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"nanoid@npm:^3.3.18":
-  version: 3.3.19
-  resolution: "nanoid@npm:3.3.19"
-  bin:
-    nanoid: bin/nanoid.cjs
-  checksum: 10/a330adb28dad63eccb0a0c95a2a61353e84b7e067061fff94167803d94be8eef0f7b75cf2da1bece06e8b7afb892abbe52cf0ec33298c817a083eedccd7656e4
-  languageName: node
-  linkType: hard
-
 "nanoid@npm:^3.3.20":
   version: 3.3.20
   resolution: "nanoid@npm:3.3.20"
@@ -10834,17 +10825,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"postcss@npm:^8.4.38":
-  version: 8.5.28
-  resolution: "postcss@npm:8.5.28"
-  dependencies:
-    nanoid: "npm:^3.3.18"
-    picocolors: "npm:^1.1.1"
-    source-map-js: "npm:^1.2.1"
-  checksum: 10/c34814c1da499f370cd3b02a085a2d866989a966629b7bd4025f4a2a10d538a2ec83dc3181e1008550edb4cf44e49a0c40ec82332b08d9600877e6841240ad05
-  languageName: node
-  linkType: hard
-
 "postcss@npm:^8.5.32, postcss@npm:^8.5.35":
   version: 8.5.35
   resolution: "postcss@npm:8.5.35"
@@ -11174,18 +11154,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rollbar@npm:4.2.0":
-  version: 4.2.0
-  resolution: "rollbar@npm:4.2.0"
+"rollbar@npm:4.2.1":
+  version: 4.2.1
+  resolution: "rollbar@npm:4.2.1"
   dependencies:
-    "@rrweb/record": "npm:^2.0.0-alpha.18"
+    "@rrweb/record": "npm:^2.2.2"
     async: "npm:~3.2.3"
     error-stack-parser-es: "npm:^1.0.5"
     json-stringify-safe: "npm:~5.0.0"
     lru-cache: "npm:~2.2.1"
     request-ip: "npm:~3.3.0"
     source-map: "npm:^0.5.7"
-  checksum: 10/bbca19d2b7c99d80b5f21c3881924b21f22fafb89c9277871979237af97602642d8debb2ec85b7355e391564bb7cd81617b478e304597edd65c953a1c7baca1c
+  checksum: 10/9199adf22dabfbbcf227af5f02fdb1be7f9d3541d1f42e4d38e5396c86f5cb3207764adf4b6e010da46d6f60d9d6d84f8ebd856b8a21efb1e699f26a3d2a884c
   languageName: node
   linkType: hard
 
@@ -11462,37 +11442,37 @@ __metadata:
   languageName: node
   linkType: hard
 
-"rrdom@npm:^2.1.6":
-  version: 2.1.6
-  resolution: "rrdom@npm:2.1.6"
+"rrdom@npm:^2.4.2":
+  version: 2.4.2
+  resolution: "rrdom@npm:2.4.2"
   dependencies:
-    rrweb-snapshot: "npm:^2.1.6"
-  checksum: 10/4a78f9ac396a9f8d85e326ab3a53ca4b1980b854658b010ba0835a558f038e86140115a9bdbbb107a6968891847fd36916babf2c227edc2f681a7e1179996c4b
+    rrweb-snapshot: "npm:^2.4.2"
+  checksum: 10/206b97813020aafc58b2835497a645ea1ff455ca52282511236da801af7bbb9f0fed5b5805b54a316313444262eeed636dc3246de293617439d2b63a4aca2f98
   languageName: node
   linkType: hard
 
-"rrweb-snapshot@npm:^2.1.6":
-  version: 2.1.6
-  resolution: "rrweb-snapshot@npm:2.1.6"
+"rrweb-snapshot@npm:^2.4.2":
+  version: 2.4.2
+  resolution: "rrweb-snapshot@npm:2.4.2"
   dependencies:
-    postcss: "npm:^8.4.38"
-  checksum: 10/be71d375516b46ecdf737d8fb6409b9354677dcf108e390e03029206b0c679a896473ee61e51a428a83e53644bc776a77b0871756363dfc32c7aecb45401ac6a
+    postcss: "npm:^8.5.32"
+  checksum: 10/9e2498e0c0b69d16240d428c4c037e28a70fd5bd72a154cc36c808fb5f632e0e86b026c31ef1a97473d7fe2e40fc17d24ae08a89072e5d403e9493b2d3d1979b
   languageName: node
   linkType: hard
 
-"rrweb@npm:^2.1.6":
-  version: 2.1.6
-  resolution: "rrweb@npm:2.1.6"
+"rrweb@npm:^2.4.2":
+  version: 2.4.2
+  resolution: "rrweb@npm:2.4.2"
   dependencies:
-    "@rrweb/types": "npm:^2.1.6"
-    "@rrweb/utils": "npm:^2.1.6"
+    "@rrweb/types": "npm:^2.4.2"
+    "@rrweb/utils": "npm:^2.4.2"
     "@types/css-font-loading-module": "npm:0.0.7"
     "@xstate/fsm": "npm:^1.4.0"
     base64-arraybuffer: "npm:^1.0.1"
     mitt: "npm:^3.0.0"
-    rrdom: "npm:^2.1.6"
-    rrweb-snapshot: "npm:^2.1.6"
-  checksum: 10/f41fd8fccf8b2a8065ad732ce26394756abc24adb3ab87141254b6dc215e100e5f09a3d6081c7346caa0e1e3c1222be3aec26930c146e6672530887961bbaeb3
+    rrdom: "npm:^2.4.2"
+    rrweb-snapshot: "npm:^2.4.2"
+  checksum: 10/26ef6d3a0f84b73bb73e57a4a7ff98913a4b969fc26c779520f0921a618f17f4698e8d69af071e067abf2e6b60963c753cc20edde1518a5cd5c086e5fd44ed3d
   languageName: node
   linkType: hard
 
