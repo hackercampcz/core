@@ -6,7 +6,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "cookie": "2.0.1",
+    "cookie": "2.0.2",
     "jose": "6.2.13"
   },
   "devDependencies": {
