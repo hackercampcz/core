@@ -12,7 +12,7 @@
     "@hackercamp/lib": "workspace:*",
     "@hckr_/cloudflare-pages-plugin-rollbar": "1.1.4",
     "@std/csv": "jsr:1.0.6",
-    "@thi.ng/transducers": "9.7.0",
+    "@thi.ng/transducers": "9.7.4",
     "algoliasearch": "5.60.0",
     "fast-xml-parser": "5.12.2",
     "immutable": "5.1.9",
