@@ -77,6 +77,36 @@ async function reportOptouts(url, env) {
   return Response.json({ years, total });
 }
 
+/**
+ * Postmark webhook forward (P1 inc 3). The Pages webhook function forwards
+ * the verbatim payload here after its token check (the token stays
+ * Pages-side). The worker is the only ingestion path into the POSTMARK_LOG
+ * stream: the payload is sent as-is (webhook-verbatim schema), and a
+ * SubscriptionChange also writes the opt-out inline to
+ * CampDO(idFromName(env.year)) — replacing the DynamoDB-trigger Lambda.
+ * Failures propagate to the outer catch (Rollbar + 500) so Postmark retries;
+ * the stream is append-only and opt-outs are a Set, so re-deliveries are safe.
+ * @param {Request} request
+ * @param {Env} env
+ * @returns {Promise<Response>}
+ */
+async function postmarkWebhook(request, env) {
+  const payload = await request.json();
+  await env.POSTMARK_LOG.send([payload]);
+  if (payload.RecordType === "SubscriptionChange") {
+    const camp = env.CAMPS.get(env.CAMPS.idFromName(env.year));
+    const res = await camp.fetch("https://camp.internal/optout", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email: payload.Recipient })
+    });
+    if (!res.ok) {
+      throw new Error(`opt-out write failed: ${res.status}`);
+    }
+  }
+  return Response.json({ status: "ok" });
+}
+
 export default {
   /**
    * @param {Request} request
@@ -99,6 +129,16 @@ export default {
       }
       if (pathname === "/admin/import/optouts/report" && request.method === "GET") {
         return reportOptouts(url, env);
+      }
+
+      // Postmark webhook forward (P1 inc 3): the Pages webhook function
+      // forwards the verbatim payload here after its token check. The worker
+      // is the only ingestion path into the POSTMARK_LOG stream and writes
+      // the SubscriptionChange opt-out inline.
+      if (pathname === "/webhooks/postmark" && request.method === "POST") {
+        // await so a stream-send or opt-out-write failure reaches the catch
+        // below (Rollbar report + 500) instead of escaping the handler.
+        return await postmarkWebhook(request, env);
       }
 
       // Opt-out routes (P1): reachable only through the API_CORE service

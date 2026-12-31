@@ -83,10 +83,19 @@ function permissionGroupId(
  * binding shape is provable only at `pulumi up`, the same class as P0's
  * `environment` incident. The first trunk `up` after this lands is the
  * proof; if the API rejects the shape, that is a stop-and-report moment,
- * not a workaround. The first `up` also settles whether re-sending the
- * same `newTag` ("campdo-v1") on later script updates is accepted
- * idempotently or rejected as a stale tag — watch for that in the
- * transcript before the second DO-touching change.
+ * not a workaround.
+ *
+ * Settled (inc 2, Dec 30 2026): the shape was accepted and the migration
+ * applied on the first `up` — the services endpoint reports
+ * `migration_tag = "campdo-v1"` for the script. Re-sending the same
+ * `newTag` on a later script update, however, is rejected as a stale tag
+ * on @pulumi/cloudflare 6.23.1 (TF provider 5.28.1): 412, error 10079,
+ * "Actor migration tag precondition failed" — that provider re-sends the
+ * configured migrations on every upload. Fixed upstream in TF 5.30.0
+ * ("stop re-sending applied Durable Object migrations"), shipped as
+ * @pulumi/cloudflare 6.25.0: the provider reads the script's current
+ * migration tag before uploading and skips the migrations block when
+ * `newTag` already matches it. Hence the 6.25.0 pin.
  */
 export function createApiCore({ accountId, compatibilityDate, rollbarServerToken, year }) {
   const bucket = new cloudflare.R2Bucket("hc-basin", {

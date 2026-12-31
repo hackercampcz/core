@@ -2,7 +2,7 @@
 import type { Pipeline, PipelineRecord } from "cloudflare:pipelines";
 
 export interface Env {
-  /** Postmark Basin stream binding (MIGRATION-DESIGN.md §2.3); inert until P1. */
+  /** Postmark Basin stream binding (MIGRATION-DESIGN.md §2.3); the webhook's only ingestion path as of P1 inc 3. */
   POSTMARK_LOG?: Pipeline<PipelineRecord>;
   /** CampDO namespace — one Durable Object per camp year (MIGRATION-DESIGN.md §2.1, P1). Always bound in production and the test harness. */
   CAMPS: DurableObjectNamespace;

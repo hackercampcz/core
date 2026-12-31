@@ -23,22 +23,19 @@ function findDuplicates(arr) {
 }
 
 /**
- * @param {DynamoDBClient} db
+ * Opt-outs now live in the per-year CampDO behind hc-api-core (HANDOVER-P1.md
+ * inc 3), not the DynamoDB `optouts` table. Same shape as before: email[].
  * @param {Env} env
  * @param {number} year
  */
-async function getOptOuts(db, env, year) {
+async function getOptOuts(env, year) {
   console.log("Loading opt-outs");
-  const res = await db.send(
-    new ScanCommand({
-      TableName: env.db_table_optouts,
-      ProjectionExpression: "email",
-      FilterExpression: "#yr = :yr",
-      ExpressionAttributeNames: { "#yr": "year" },
-      ExpressionAttributeValues: { ":yr": { N: year.toString() } }
-    })
-  );
-  return res.Items.map(x => x.email.S);
+  const res = await env.API_CORE.fetch(`https://hc-api-core.internal/optouts?year=${year}`);
+  if (!res.ok) {
+    throw new Error(`opt-out list failed: ${res.status}`);
+  }
+  const { emails } = await res.json();
+  return emails;
 }
 
 /**
@@ -140,7 +137,7 @@ export async function onRequestGet({ request, env }) {
   const type = params.get("type");
 
   const data = (type === "optouts")
-    ? await getOptOuts(client, env, year)
+    ? await getOptOuts(env, year)
     : await getRegistrations(client, env, query, type, year, page, pageSize, {
       allYears: acceptsCSV(request) && !params.has("year")
     });
@@ -204,17 +201,21 @@ async function getRegistration(db, env, { email, year }) {
 }
 
 /**
- * @param {DynamoDBClient} db
+ * Opt-out write through hc-api-core (HANDOVER-P1.md inc 3) — the CampDO Set
+ * union makes re-adds idempotent. Failures throw so the admin sees a 500,
+ * matching the old PutItem failure path.
  * @param {Env} env
  * @param {{email: string, year: number}} data
  */
-async function optout(db, env, { email, year }) {
-  return db.send(
-    new PutItemCommand({
-      TableName: env.db_table_optouts,
-      Item: marshall({ email, year }, { convertEmptyValues: true, removeUndefinedValues: true })
-    })
-  );
+async function optout(env, { email, year }) {
+  const res = await env.API_CORE.fetch("https://hc-api-core.internal/optouts", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ email, year })
+  });
+  if (!res.ok) {
+    throw new Error(`opt-out write failed: ${res.status}`);
+  }
 }
 
 /**
@@ -516,7 +517,7 @@ async function transferRegistration(db, env, params) {
 async function processRequest(db, env, data) {
   switch (data.command) {
     case "optout":
-      await optout(db, env, data.params);
+      await optout(env, data.params);
       break;
     case "approve":
       await approve(db, env, data.params);

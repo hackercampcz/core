@@ -4609,12 +4609,12 @@ __metadata:
 
 "@pulumi/rollbar@file:sdks/rollbar::locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure":
   version: 1.19.0
-  resolution: "@pulumi/rollbar@file:sdks/rollbar#sdks/rollbar::hash=a5ebc2&locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure"
+  resolution: "@pulumi/rollbar@file:sdks/rollbar#sdks/rollbar::hash=e70657&locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure"
   dependencies:
     "@pulumi/pulumi": "npm:^3.269.0"
     "@types/node": "npm:^20"
     typescript: "npm:^4.7.0"
-  checksum: 10/bc2bdff4348941340f0ff7c9a5ea90c7d4cddf23fdab06699210414040e39902186257c3728a7bdf1025d46b5a68a295d1831d0cae44fd87c0cee5fd0a4a414e
+  checksum: 10/5b827bfe9cf6e7c4db3d2cc8929633273d56c2e31a5de4e3ce830baad5460c9e61a784f42bf4276b4b216e1a7d90a2f7217a09b8dced2feae5a5b5ccf0d191c8
   languageName: node
   linkType: hard
 
