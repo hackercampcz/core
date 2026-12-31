@@ -2941,7 +2941,7 @@ __metadata:
     "@thi.ng/transducers": "npm:9.7.0"
     "@types/gulp": "npm:4.0.18"
     "@types/w3c-web-nfc": "npm:1.0.4"
-    "@ungap/structured-clone": "npm:1.4.0"
+    "@ungap/structured-clone": "npm:1.4.1"
     chart.js: "npm:4.6.4"
     chartjs-adapter-date-fns: "npm:3.0.0"
     date-fns: "npm:4.4.0"
@@ -4609,12 +4609,12 @@ __metadata:
 
 "@pulumi/rollbar@file:sdks/rollbar::locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure":
   version: 1.19.0
-  resolution: "@pulumi/rollbar@file:sdks/rollbar#sdks/rollbar::hash=e70657&locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure"
+  resolution: "@pulumi/rollbar@file:sdks/rollbar#sdks/rollbar::hash=a5ebc2&locator=%40hackercamp%2Finfrastructure%40workspace%3Ainfrastructure"
   dependencies:
     "@pulumi/pulumi": "npm:^3.269.0"
     "@types/node": "npm:^20"
     typescript: "npm:^4.7.0"
-  checksum: 10/5b827bfe9cf6e7c4db3d2cc8929633273d56c2e31a5de4e3ce830baad5460c9e61a784f42bf4276b4b216e1a7d90a2f7217a09b8dced2feae5a5b5ccf0d191c8
+  checksum: 10/bc2bdff4348941340f0ff7c9a5ea90c7d4cddf23fdab06699210414040e39902186257c3728a7bdf1025d46b5a68a295d1831d0cae44fd87c0cee5fd0a4a414e
   languageName: node
   linkType: hard
 
@@ -5750,10 +5750,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@ungap/structured-clone@npm:1.4.0":
-  version: 1.4.0
-  resolution: "@ungap/structured-clone@npm:1.4.0"
-  checksum: 10/dee21ff372783fa1d4defba14ffdaf5133a27804032261a61293fa75331d1e6c8d137d95e00f5f19a53e580d689f9c8608542f9fc854cd0706bd395a0b55f5b1
+"@ungap/structured-clone@npm:1.4.1":
+  version: 1.4.1
+  resolution: "@ungap/structured-clone@npm:1.4.1"
+  checksum: 10/6ca285103b7bf94453c1b409c7f0150638036c067744de06b076856e797a627d0803d72ddfc34929611fee3d1f059a33df9edb908a68975699ced8a22ec6f096
   languageName: node
   linkType: hard
 
