@@ -2960,7 +2960,7 @@ __metadata:
     "@types/gulp": "npm:4.0.18"
     "@types/w3c-web-nfc": "npm:1.0.4"
     "@ungap/structured-clone": "npm:1.4.0"
-    chart.js: "npm:4.6.1"
+    chart.js: "npm:4.6.4"
     chartjs-adapter-date-fns: "npm:3.0.0"
     date-fns: "npm:4.4.0"
     happy-dom: "npm:21.0.4"
@@ -3903,10 +3903,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@kurkle/color@npm:^0.3.0":
-  version: 0.3.4
-  resolution: "@kurkle/color@npm:0.3.4"
-  checksum: 10/a15bfb55eec4ff92ee27cdacff54e85c7497ec1f9e8e0e8eaec3d39320cc90b82eb7f716d92792a8235fad1617003c6e0c0d2cd07f6a79b7b138ca17ec5eb6e7
+"@kurkle/color@npm:^0.6.6":
+  version: 0.6.7
+  resolution: "@kurkle/color@npm:0.6.7"
+  checksum: 10/86535d49171f78d745facef21990015b50b542907f09bcd56b9e29fcb7c50848622d3260aa53af3ad8d3ce2c88f2ba69b318079496cd60cb206868d614b913ba
   languageName: node
   linkType: hard
 
@@ -6385,12 +6385,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chart.js@npm:4.6.1":
-  version: 4.6.1
-  resolution: "chart.js@npm:4.6.1"
+"chart.js@npm:4.6.4":
+  version: 4.6.4
+  resolution: "chart.js@npm:4.6.4"
   dependencies:
-    "@kurkle/color": "npm:^0.3.0"
-  checksum: 10/4c940b0ce2f57865fcc49d4af94e84e020d3f6869bd3856910e2d3c159ab03e0f6e6f7cf29e0e9a205fafc0cf6836b8a046667133c41f2331d58fb611a476e53
+    "@kurkle/color": "npm:^0.6.6"
+  checksum: 10/26907611313740a6541fef863bead4fba2b6fbf8ee42b7d6e6b6b852ecb16222551ecf534698c8069ec986421b4caa7030a02b9d92e9ad4e907060530b61c61a
   languageName: node
   linkType: hard
 
