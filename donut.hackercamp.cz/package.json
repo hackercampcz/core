@@ -14,7 +14,7 @@
     "date-fns": "4.4.0",
     "lit-html": "3.3.3",
     "lite-youtube-embed": "0.4.0",
-    "marked": "18.1.2",
+    "marked": "18.4.5",
     "qreator": "10.0.3",
     "rollbar": "4.2.1",
     "workbox-precaching": "7.4.1",
