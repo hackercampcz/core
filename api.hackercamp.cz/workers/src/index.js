@@ -78,6 +78,81 @@ async function reportOptouts(url, env) {
 }
 
 /**
+ * Largest serialized payload per POSTMARK_LOG ingestion request. The Basin
+ * stream caps each ingestion request at 5 MB (Basin Pipelines platform limits),
+ * so the replay chunks batches by UTF-8 byte size with headroom under the cap.
+ */
+const MAX_REPLAY_BATCH_BYTES = 4_000_000;
+
+/**
+ * Chunk webhook payloads into batches whose serialized UTF-8 size stays under
+ * `maxBytes`, so no POSTMARK_LOG ingestion request exceeds the stream's cap.
+ * A payload larger than the budget on its own forms a single-payload batch.
+ * @param {object[]} payloads
+ * @param {number} maxBytes
+ * @returns {object[][]}
+ */
+export function chunkByBytes(payloads, maxBytes) {
+  const encoder = new TextEncoder();
+  const batches = [];
+  let current = [];
+  let bytes = 0;
+  for (const payload of payloads) {
+    const size = encoder.encode(JSON.stringify(payload)).length;
+    if (current.length > 0 && bytes + size > maxBytes) {
+      batches.push(current);
+      current = [];
+      bytes = 0;
+    }
+    current.push(payload);
+    bytes += size;
+  }
+  if (current.length > 0) batches.push(current);
+  return batches;
+}
+
+/**
+ * Replay the historical postmark table through the POSTMARK_LOG stream
+ * (HANDOVER-P1.md inc 4). The NDJSON body is one verbatim webhook payload per
+ * line — the export of the `postmark` table. Batches are sent through the
+ * stream in order, exactly once per invocation: the stream is append-only and
+ * Iceberg does not dedupe, so a second run doubles rows (the per-record-type
+ * reconcile is the safety net, not a resume). Send failures propagate to the
+ * outer catch (Rollbar + 500); an interrupted run leaves partial state that the
+ * reconcile detects.
+ * @param {Request} request
+ * @param {Env} env
+ * @returns {Promise<Response>}
+ */
+async function replayPostmark(request, env) {
+  const text = await request.text();
+  const payloads = [];
+  const lines = text.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i].trim();
+    if (!line) continue;
+    let row;
+    try {
+      row = JSON.parse(line);
+    } catch {
+      return Response.json({ error: `line ${i + 1}: invalid JSON` }, { status: 400 });
+    }
+    if (row === null || typeof row !== "object" || Array.isArray(row)) {
+      return Response.json({ error: `line ${i + 1}: expected a JSON object` }, { status: 400 });
+    }
+    payloads.push(row);
+  }
+
+  const batches = chunkByBytes(payloads, MAX_REPLAY_BATCH_BYTES);
+  let sent = 0;
+  for (const batch of batches) {
+    await env.POSTMARK_LOG.send(batch);
+    sent += batch.length;
+  }
+  return Response.json({ total: payloads.length, sent, batches: batches.length });
+}
+
+/**
  * Postmark webhook forward (P1 inc 3). The Pages webhook function forwards
  * the verbatim payload here after its token check (the token stays
  * Pages-side). The worker is the only ingestion path into the POSTMARK_LOG
@@ -129,6 +204,14 @@ export default {
       }
       if (pathname === "/admin/import/optouts/report" && request.method === "GET") {
         return reportOptouts(url, env);
+      }
+
+      // Postmark history replay (P1 inc 4): reachable only through the API_CORE
+      // service binding from a role-authorized Pages admin function. Sends the
+      // exported postmark NDJSON through POSTMARK_LOG in size-bounded batches.
+      if (pathname === "/admin/import/postmark" && request.method === "POST") {
+        // await so a stream-send failure reaches the catch below (Rollbar + 500).
+        return await replayPostmark(request, env);
       }
 
       // Postmark webhook forward (P1 inc 3): the Pages webhook function
