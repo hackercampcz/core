@@ -10,7 +10,7 @@
     "@pulumi/pulumi": "3.284.0",
     "@pulumi/rollbar": "file:sdks/rollbar",
     "esbuild": "0.28.2",
-    "marked": "18.1.2"
+    "marked": "18.4.5"
   },
   "devDependencies": {
     "@types/node": "26.6.12",

@@ -2948,7 +2948,7 @@ __metadata:
     happy-dom: "npm:21.0.4"
     lit-html: "npm:3.3.3"
     lite-youtube-embed: "npm:0.4.0"
-    marked: "npm:18.1.2"
+    marked: "npm:18.4.5"
     open-props: "npm:1.7.23"
     postcss-jit-props: "npm:1.0.16"
     qreator: "npm:10.0.3"
@@ -2975,7 +2975,7 @@ __metadata:
     "@pulumi/rollbar": "file:sdks/rollbar"
     "@types/node": "npm:26.6.12"
     esbuild: "npm:0.28.2"
-    marked: "npm:18.1.2"
+    marked: "npm:18.4.5"
     typescript: "npm:5.9.3"
   languageName: unknown
   linkType: soft
@@ -9452,12 +9452,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"marked@npm:18.1.2":
-  version: 18.1.2
-  resolution: "marked@npm:18.1.2"
+"marked@npm:18.4.5":
+  version: 18.4.5
+  resolution: "marked@npm:18.4.5"
   bin:
     marked: bin/marked.js
-  checksum: 10/9a49aa5322758bd6ec474e42cb4e42d06fef725adc84f27a7d9797036b67287f83b8e866dd7b12badf3847ba10bf34a9af2058df53e05d5a9118370d85a115fb
+  checksum: 10/4011470de0d3a1419a669a68d1ac58e79f02cdb0469c5d832e977966818fbaa6d7268649c703c9804dbbc3796dfef4d24d0ffa416e63816f224c4550df653b84
   languageName: node
   linkType: hard
 
