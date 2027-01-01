@@ -2942,7 +2942,7 @@ __metadata:
     "@types/gulp": "npm:4.0.18"
     "@types/w3c-web-nfc": "npm:1.0.4"
     "@ungap/structured-clone": "npm:1.4.1"
-    chart.js: "npm:4.6.4"
+    chart.js: "npm:4.6.5"
     chartjs-adapter-date-fns: "npm:3.0.0"
     date-fns: "npm:4.4.0"
     happy-dom: "npm:21.0.4"
@@ -6401,12 +6401,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"chart.js@npm:4.6.4":
-  version: 4.6.4
-  resolution: "chart.js@npm:4.6.4"
+"chart.js@npm:4.6.5":
+  version: 4.6.5
+  resolution: "chart.js@npm:4.6.5"
   dependencies:
     "@kurkle/color": "npm:^0.6.6"
-  checksum: 10/26907611313740a6541fef863bead4fba2b6fbf8ee42b7d6e6b6b852ecb16222551ecf534698c8069ec986421b4caa7030a02b9d92e9ad4e907060530b61c61a
+  checksum: 10/7b6279959fa6b35db0cfb4c10bb0c6262e3795691b9b34c4f023ffa3464958f8e723d7422322f618adc4a6d4b464b1bd9a15ced6b2f066514258b48798e72229
   languageName: node
   linkType: hard
 
