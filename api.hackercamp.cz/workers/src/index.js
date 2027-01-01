@@ -85,26 +85,26 @@ async function reportOptouts(url, env) {
 const MAX_REPLAY_BATCH_BYTES = 4_000_000;
 
 /**
- * Chunk webhook payloads into batches whose serialized UTF-8 size stays under
- * `maxBytes`, so no POSTMARK_LOG ingestion request exceeds the stream's cap.
- * A payload larger than the budget on its own forms a single-payload batch.
- * @param {object[]} payloads
+ * Chunk NDJSON lines into batches whose raw UTF-8 size stays under `maxBytes`,
+ * so no POSTMARK_LOG ingestion request exceeds the stream's cap. A line larger
+ * than the budget on its own forms a single-line batch.
+ * @param {string[]} lines
  * @param {number} maxBytes
- * @returns {object[][]}
+ * @returns {string[][]}
  */
-export function chunkByBytes(payloads, maxBytes) {
+export function chunkLinesByBytes(lines, maxBytes) {
   const encoder = new TextEncoder();
   const batches = [];
   let current = [];
   let bytes = 0;
-  for (const payload of payloads) {
-    const size = encoder.encode(JSON.stringify(payload)).length;
+  for (const line of lines) {
+    const size = encoder.encode(line).length;
     if (current.length > 0 && bytes + size > maxBytes) {
       batches.push(current);
       current = [];
       bytes = 0;
     }
-    current.push(payload);
+    current.push(line);
     bytes += size;
   }
   if (current.length > 0) batches.push(current);
@@ -114,22 +114,26 @@ export function chunkByBytes(payloads, maxBytes) {
 /**
  * Replay the historical postmark table through the POSTMARK_LOG stream
  * (HANDOVER-P1.md inc 4). The NDJSON body is one verbatim webhook payload per
- * line — the export of the `postmark` table. Batches are sent through the
- * stream in order, exactly once per invocation: the stream is append-only and
- * Iceberg does not dedupe, so a second run doubles rows (the per-record-type
- * reconcile is the safety net, not a resume). Send failures propagate to the
- * outer catch (Rollbar + 500); an interrupted run leaves partial state that the
- * reconcile detects.
+ * line — the export of the `postmark` table. The whole file is validated
+ * before the first send — a malformed line fails the request 400 with nothing
+ * sent — then rows are parsed and sent batch by batch, holding at most one
+ * batch of parsed payloads in memory; the first deployment parsed all 19,750
+ * rows up front and died on the isolate memory limit (error 1101). Batches go
+ * through the stream in order, exactly once per invocation: the stream is
+ * append-only and Iceberg does not dedupe, so a second run doubles rows (the
+ * per-record-type reconcile is the safety net, not a resume). Send failures
+ * propagate to the outer catch (Rollbar + 500); an interrupted run leaves
+ * partial state that the reconcile detects.
  * @param {Request} request
  * @param {Env} env
  * @returns {Promise<Response>}
  */
 async function replayPostmark(request, env) {
   const text = await request.text();
-  const payloads = [];
-  const lines = text.split("\n");
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i].trim();
+  const lines = [];
+  const raw = text.split("\n");
+  for (let i = 0; i < raw.length; i++) {
+    const line = raw[i].trim();
     if (!line) continue;
     let row;
     try {
@@ -140,16 +144,16 @@ async function replayPostmark(request, env) {
     if (row === null || typeof row !== "object" || Array.isArray(row)) {
       return Response.json({ error: `line ${i + 1}: expected a JSON object` }, { status: 400 });
     }
-    payloads.push(row);
+    lines.push(line);
   }
 
-  const batches = chunkByBytes(payloads, MAX_REPLAY_BATCH_BYTES);
+  const batches = chunkLinesByBytes(lines, MAX_REPLAY_BATCH_BYTES);
   let sent = 0;
   for (const batch of batches) {
-    await env.POSTMARK_LOG.send(batch);
+    await env.POSTMARK_LOG.send(batch.map(line => JSON.parse(line)));
     sent += batch.length;
   }
-  return Response.json({ total: payloads.length, sent, batches: batches.length });
+  return Response.json({ total: lines.length, sent, batches: batches.length });
 }
 
 /**
