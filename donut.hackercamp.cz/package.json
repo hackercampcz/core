@@ -13,7 +13,7 @@
     "chartjs-adapter-date-fns": "3.0.0",
     "date-fns": "4.4.0",
     "lit-html": "3.3.3",
-    "lite-youtube-embed": "0.3.4",
+    "lite-youtube-embed": "0.4.0",
     "marked": "18.1.2",
     "qreator": "10.0.3",
     "rollbar": "4.2.1",
