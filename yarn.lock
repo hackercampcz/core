@@ -2947,7 +2947,7 @@ __metadata:
     date-fns: "npm:4.4.0"
     happy-dom: "npm:21.0.4"
     lit-html: "npm:3.3.3"
-    lite-youtube-embed: "npm:0.3.4"
+    lite-youtube-embed: "npm:0.4.0"
     marked: "npm:18.1.2"
     open-props: "npm:1.7.23"
     postcss-jit-props: "npm:1.0.16"
@@ -3007,7 +3007,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@hackercamp/web@workspace:www.hackercamp.cz"
   dependencies:
-    lite-youtube-embed: "npm:0.3.4"
+    lite-youtube-embed: "npm:0.4.0"
     wrangler: "npm:4.177.0"
   languageName: unknown
   linkType: soft
@@ -9261,10 +9261,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lite-youtube-embed@npm:0.3.4":
-  version: 0.3.4
-  resolution: "lite-youtube-embed@npm:0.3.4"
-  checksum: 10/072bb9e6550eeafb085f46085dddb72e55670896e5e916ae33a654b7349a86f38e0fe56533b3aceb00fbd1e296728ca4459cb272053ad1fb6075827e3de582ee
+"lite-youtube-embed@npm:0.4.0":
+  version: 0.4.0
+  resolution: "lite-youtube-embed@npm:0.4.0"
+  checksum: 10/e1d388d734f52b82a2ad45cb9808dae9e9d6c1d4e62b41612cb6a2ffd2b9b4da1d38d08fabe0a04088b57690c07cb5732d7d6a7443b780f4711c3077ea91d1fd
   languageName: node
   linkType: hard
 
