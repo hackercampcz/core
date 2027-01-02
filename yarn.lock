@@ -1655,9 +1655,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workerd-darwin-64@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "@cloudflare/workerd-darwin-64@npm:1.20261225.1"
+"@cloudflare/workerd-darwin-64@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "@cloudflare/workerd-darwin-64@npm:1.20261229.1"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
@@ -1669,9 +1669,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workerd-darwin-arm64@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "@cloudflare/workerd-darwin-arm64@npm:1.20261225.1"
+"@cloudflare/workerd-darwin-arm64@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "@cloudflare/workerd-darwin-arm64@npm:1.20261229.1"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
@@ -1683,9 +1683,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workerd-linux-64@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "@cloudflare/workerd-linux-64@npm:1.20261225.1"
+"@cloudflare/workerd-linux-64@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "@cloudflare/workerd-linux-64@npm:1.20261229.1"
   conditions: os=linux & cpu=x64
   languageName: node
   linkType: hard
@@ -1697,9 +1697,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workerd-linux-arm64@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "@cloudflare/workerd-linux-arm64@npm:1.20261225.1"
+"@cloudflare/workerd-linux-arm64@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "@cloudflare/workerd-linux-arm64@npm:1.20261229.1"
   conditions: os=linux & cpu=arm64
   languageName: node
   linkType: hard
@@ -1711,9 +1711,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@cloudflare/workerd-windows-64@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "@cloudflare/workerd-windows-64@npm:1.20261225.1"
+"@cloudflare/workerd-windows-64@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "@cloudflare/workerd-windows-64@npm:1.20261229.1"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -2888,7 +2888,7 @@ __metadata:
     "@triptech/cloudflare-worker-rollbar": "npm:2.0.1"
     vite: "npm:8.4.6"
     vitest: "npm:5.1.2"
-    workerd: "npm:1.20261225.1"
+    workerd: "npm:1.20261229.1"
     wrangler: "npm:4.177.0"
   languageName: unknown
   linkType: soft
@@ -13472,15 +13472,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"workerd@npm:1.20261225.1":
-  version: 1.20261225.1
-  resolution: "workerd@npm:1.20261225.1"
+"workerd@npm:1.20261229.1":
+  version: 1.20261229.1
+  resolution: "workerd@npm:1.20261229.1"
   dependencies:
-    "@cloudflare/workerd-darwin-64": "npm:1.20261225.1"
-    "@cloudflare/workerd-darwin-arm64": "npm:1.20261225.1"
-    "@cloudflare/workerd-linux-64": "npm:1.20261225.1"
-    "@cloudflare/workerd-linux-arm64": "npm:1.20261225.1"
-    "@cloudflare/workerd-windows-64": "npm:1.20261225.1"
+    "@cloudflare/workerd-darwin-64": "npm:1.20261229.1"
+    "@cloudflare/workerd-darwin-arm64": "npm:1.20261229.1"
+    "@cloudflare/workerd-linux-64": "npm:1.20261229.1"
+    "@cloudflare/workerd-linux-arm64": "npm:1.20261229.1"
+    "@cloudflare/workerd-windows-64": "npm:1.20261229.1"
   dependenciesMeta:
     "@cloudflare/workerd-darwin-64":
       optional: true
@@ -13494,7 +13494,7 @@ __metadata:
       optional: true
   bin:
     workerd: bin/workerd
-  checksum: 10/2b0c2e720f3ffffd34b8175cd2c51d179dfa13bfef357b5ee3cfa58466e75d596d5f0d02589cc4ce3e45c3362a99ab7cc43855b871d20c5e6bc75b359cb17ffa
+  checksum: 10/2179494b46ac8eb079d727041f2ecc4b432aebc9543cf2debbdd2304b1372e7702848500bafcb7a8abee9b6ea3083817f76368ca9abed461041bb40e1e45a6af
   languageName: node
   linkType: hard
 
