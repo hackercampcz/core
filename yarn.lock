@@ -2816,10 +2816,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@fast-csv/format@npm:5.1.2":
-  version: 5.1.2
-  resolution: "@fast-csv/format@npm:5.1.2"
-  checksum: 10/fe304a5f0303e5485a923f72002d6a135d6a6c882db09c720c8a9d96fe5a4719aa6c71a672d40a3dade3bb8f38c5e605b50a84d651fcb7a169f7a2d82eb983f8
+"@fast-csv/format@npm:6.2.3":
+  version: 6.2.3
+  resolution: "@fast-csv/format@npm:6.2.3"
+  checksum: 10/4ae27226253486292b3a111aca354550621fe6b15d11418907f027f71ed7d383c9e857fb968fd3dfcf3b82f517263f71e67a4c1546577e44a6043f7c5fca970b
   languageName: node
   linkType: hard
 
@@ -2902,7 +2902,7 @@ __metadata:
     "@aws-sdk/client-sqs": "npm:3.1200.0"
     "@aws-sdk/util-dynamodb": "npm:3.996.12"
     "@cloudflare/workers-types": "npm:5.20261229.1"
-    "@fast-csv/format": "npm:5.1.2"
+    "@fast-csv/format": "npm:6.2.3"
     "@hackercamp/lib": "workspace:*"
     "@hckr_/cloudflare-pages-plugin-rollbar": "npm:1.1.4"
     "@std/csv": "jsr:1.0.6"
