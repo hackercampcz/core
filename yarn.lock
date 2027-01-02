@@ -2985,7 +2985,7 @@ __metadata:
   resolution: "@hackercamp/lib@workspace:lib"
   dependencies:
     cookie: "npm:2.0.2"
-    jose: "npm:6.3.1"
+    jose: "npm:6.3.2"
     vite: "npm:8.3.7"
     vitest: "npm:5.1.2"
   languageName: unknown
@@ -8892,10 +8892,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"jose@npm:6.3.1":
-  version: 6.3.1
-  resolution: "jose@npm:6.3.1"
-  checksum: 10/28641958349f5cbbaa6fe5b8821555a67df5565f68357d945fa005da4c892d9642780757b13a1ed65b2a391c7e9125f62397503235fcf028713db7fbe6dcb254
+"jose@npm:6.3.2":
+  version: 6.3.2
+  resolution: "jose@npm:6.3.2"
+  checksum: 10/8455c09cd03e99fb7c0586b21d20b4f4da4b00eb64460d03315faec0e6c2c40bf4329461478e80c5995565ab6c4c79e7b00de72956a2faa38a41be4303bfdd9a
   languageName: node
   linkType: hard
 
