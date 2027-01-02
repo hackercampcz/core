@@ -287,7 +287,7 @@ jobs:
       site_name:
         type: string
     docker:
-      - image: cimg/base:2026.11
+      - image: cimg/base:2027.01
     resource_class: arm.medium
     steps:
       - checkout
