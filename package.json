@@ -10,7 +10,7 @@
     "@hckr_/blendid": "9.9.1",
     "@types/node": "26.6.12",
     "dprint": "0.67.2",
-    "npm-run-all2": "9.0.4"
+    "npm-run-all2": "9.1.0"
   },
   "scripts": {
     "build:api.hackercamp.cz": "mkdir -p dist/api.hackercamp.cz; cp ./api.hackercamp.cz/public/* ./dist/api.hackercamp.cz/",
