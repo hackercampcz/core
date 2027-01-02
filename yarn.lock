@@ -2847,19 +2847,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@gryphoon/texy@npm:1.0.0":
-  version: 1.0.0
-  resolution: "@gryphoon/texy@npm:1.0.0"
-  checksum: 10/0f8619018408bcd323ed6fb2357e63e511d3cd44843d7e8af06db0641239354e21262e27fe98c95d004d5f000c2e232d505c2f88ff71bded8dd62d1647f2dfad
-  languageName: node
-  linkType: hard
-
 "@gryphoon/texy@npm:2.0.2":
   version: 2.0.2
   resolution: "@gryphoon/texy@npm:2.0.2"
   dependencies:
     linkedom: "npm:0.18.13"
   checksum: 10/7610626f3da403d5ccb67ceefef26f7d27246e41b8f8afd972eb216e0add0df61a7c9e92efae02f2ebed92a1853ca4c52836cbc461ea3e3743dccdc6a238f6a1
+  languageName: node
+  linkType: hard
+
+"@gryphoon/texy@npm:4.0.3":
+  version: 4.0.3
+  resolution: "@gryphoon/texy@npm:4.0.3"
+  dependencies:
+    linkedom: "npm:0.18.15"
+  checksum: 10/34b06afe74b54dcc0aa7fabc3f57849616d4679727bcaf0238c8c128b4180eb9533ce197c9ff65af7b71a60a97d836a128d8915759112c27988ce676604041a4
   languageName: node
   linkType: hard
 
@@ -2933,7 +2935,7 @@ __metadata:
   resolution: "@hackercamp/donut@workspace:donut.hackercamp.cz"
   dependencies:
     "@cloudflare/workers-types": "npm:5.20261229.1"
-    "@gryphoon/texy": "npm:1.0.0"
+    "@gryphoon/texy": "npm:4.0.3"
     "@hackercamp/lib": "workspace:*"
     "@material/mwc-drawer": "npm:0.27.0"
     "@oddbird/popover-polyfill": "npm:0.7.3"
@@ -6804,6 +6806,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"cssomnom@npm:^0.1.11":
+  version: 0.1.13
+  resolution: "cssomnom@npm:0.1.13"
+  checksum: 10/8a5a3c997db4eda0a49ce04da38b78055264c49a11d85b4aab013970b6b647baf5567ac9fb3a1436c36dc92ab9f3c8664bd6e8e718896a0e5a9376f2e193af03
+  languageName: node
+  linkType: hard
+
 "cwise-compiler@npm:^1.0.0":
   version: 1.1.3
   resolution: "cwise-compiler@npm:1.1.3"
@@ -9218,6 +9227,24 @@ __metadata:
     canvas:
       optional: true
   checksum: 10/45304e54cebeae6dab613558f4a6a0af5eb8b9a2cc05e7ab58d4648322c6a9de56f7e4245f8824ba6565e9954556ddd2dc8f75389ddbeee6f39a198ccd831884
+  languageName: node
+  linkType: hard
+
+"linkedom@npm:0.18.15":
+  version: 0.18.15
+  resolution: "linkedom@npm:0.18.15"
+  dependencies:
+    css-select: "npm:^7.0.0"
+    cssomnom: "npm:^0.1.11"
+    html-escaper: "npm:^3.0.3"
+    htmlparser2: "npm:^10.1.0"
+    uhyphen: "npm:^0.2.0"
+  peerDependencies:
+    canvas: ">= 2"
+  peerDependenciesMeta:
+    canvas:
+      optional: true
+  checksum: 10/355b2d3bd12b934b662c954d9f73132b2ae9cfa30d7b31f354ba0ed86ea43b9feb777fd846672f903367a70f76e11f5b28118ea51dcb2b1325fce03cdec0f0a9
   languageName: node
   linkType: hard
 
